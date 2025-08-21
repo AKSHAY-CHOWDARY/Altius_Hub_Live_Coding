@@ -1,0 +1,52 @@
+
+### Get product by ID
+GET http://localhost:4000/api/products/68a6d7e34c65ca811b8492c3
+
+### Get all products
+GET http://localhost:4000/api/products
+
+### Create product (requires auth)
+POST http://localhost:4000/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTZkNWU5ODk4OWU2M2ViYWRlODQ1MyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NzY0MjcyLCJleHAiOjE3NTU4NTA2NzJ9.8HC3vlx6su9B24iXoeuZy_SO76qRmp0RoPztcwd7hHc
+
+{
+  "name": "Sample Product",
+  "price": 100,
+  "description": "A sample product."
+}
+
+### Update product (requires auth)
+PUT http://localhost:4000/api/products/68a6d7e34c65ca811b8492c3
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTZkNWU5ODk4OWU2M2ViYWRlODQ1MyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NzY0MjcyLCJleHAiOjE3NTU4NTA2NzJ9.8HC3vlx6su9B24iXoeuZy_SO76qRmp0RoPztcwd7hHc
+
+{
+  "name": "Updated Name",
+  "price": 150
+}
+
+### Delete product (requires admin auth)
+DELETE http://localhost:4000/api/products/68a6d7e34c65ca811b8492c3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTZkNWU5ODk4OWU2M2ViYWRlODQ1MyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1NTc2NDY2OSwiZXhwIjoxNzU1ODUxMDY5fQ.fBraMUjiWr0m4SkECTcluQbHB7L81O2d0Pp4VHkL9ss
+### health check
+GET http://localhost:4000/
+
+### Register user
+POST http://localhost:4000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "testUser",
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Login user
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
